@@ -1,0 +1,8 @@
+{
+  "case": "1/freeway",
+  "accepted": true,
+  "returncode": 0,
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "thread": "01a26621-bed9-7cf1-836b-2753b83dc852"
+}

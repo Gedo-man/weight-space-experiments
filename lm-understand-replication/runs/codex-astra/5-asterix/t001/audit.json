@@ -1,0 +1,8 @@
+{
+  "case": "5/asterix",
+  "accepted": false,
+  "returncode": 1,
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "thread": "01a26623-53df-7010-a4fa-5e9a54719efc"
+}

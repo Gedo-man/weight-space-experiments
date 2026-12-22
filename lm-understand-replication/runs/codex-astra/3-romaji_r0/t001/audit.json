@@ -1,0 +1,8 @@
+{
+  "case": "3/romaji_r0",
+  "accepted": false,
+  "returncode": 1,
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "thread": "01a26623-34fb-76e3-9624-3e5def6480a7"
+}

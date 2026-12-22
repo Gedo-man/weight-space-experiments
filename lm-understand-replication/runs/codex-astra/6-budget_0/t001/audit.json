@@ -1,0 +1,8 @@
+{
+  "case": "6/budget_0",
+  "accepted": false,
+  "returncode": 1,
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "thread": "01a26623-731b-7fa0-82f0-103fc2ed8e06"
+}

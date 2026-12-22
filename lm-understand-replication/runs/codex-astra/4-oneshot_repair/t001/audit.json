@@ -1,0 +1,8 @@
+{
+  "case": "4/oneshot_repair",
+  "accepted": false,
+  "returncode": 1,
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "thread": "01a26623-49eb-7df0-8536-f72bf6fb880f"
+}

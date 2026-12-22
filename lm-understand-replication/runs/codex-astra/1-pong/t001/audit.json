@@ -1,0 +1,8 @@
+{
+  "case": "1/pong",
+  "accepted": true,
+  "returncode": 0,
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "thread": "01a26620-5e87-7d40-a696-d7cc4ffe31e4"
+}

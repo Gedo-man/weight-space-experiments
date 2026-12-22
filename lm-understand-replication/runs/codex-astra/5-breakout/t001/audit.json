@@ -1,0 +1,8 @@
+{
+  "case": "5/breakout",
+  "accepted": false,
+  "returncode": 1,
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "thread": "01a26623-5f75-7e83-b495-3918614e1d99"
+}

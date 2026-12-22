@@ -1,0 +1,8 @@
+{
+  "case": "1/pacman",
+  "accepted": true,
+  "returncode": 0,
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "thread": "01a26621-bede-7aa3-b94b-7a04a12abae0"
+}

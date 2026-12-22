@@ -1,0 +1,8 @@
+{
+  "case": "3/python_r0",
+  "accepted": false,
+  "returncode": 1,
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "thread": "01a26623-201a-7432-acb4-80302d5da2f5"
+}

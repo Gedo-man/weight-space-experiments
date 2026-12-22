@@ -3,7 +3,12 @@
 .env
 __pycache__/
 .pytest_cache/
-runs/
-models/
-private/
 *.pyc
+
+# Replication: the original authors' files, model downloads, and raw run logs
+/lm-understand-replication/archive/
+/lm-understand-replication/models/
+/lm-understand-replication/runs/**
+!/lm-understand-replication/runs/**/
+!/lm-understand-replication/runs/**/final.md
+!/lm-understand-replication/runs/**/audit.json

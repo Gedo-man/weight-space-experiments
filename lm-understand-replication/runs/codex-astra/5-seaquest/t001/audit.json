@@ -1,0 +1,8 @@
+{
+  "case": "5/seaquest",
+  "accepted": false,
+  "returncode": 1,
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "thread": "01a26623-68c9-7471-8de5-2b7a426afd9e"
+}

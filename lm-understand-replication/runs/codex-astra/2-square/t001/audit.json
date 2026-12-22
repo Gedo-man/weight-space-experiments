@@ -1,0 +1,8 @@
+{
+  "case": "2/square",
+  "accepted": true,
+  "returncode": 0,
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "thread": "01a26622-e499-7b43-a693-07fe94069200"
+}
