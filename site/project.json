@@ -1,0 +1,36 @@
+{
+  "slug": "weight-space-experiments",
+  "name": "Weight reading",
+  "title": "Can a language model read a network?",
+  "summary": "A language model gets only the weights of a small neural network and has to say what the network does. This repeats part of a published set of experiments.",
+  "result": "It identified all 4 games and 2 shapes it answered. 12 other cases did not finish.",
+  "links": {
+    "code": "https://github.com/Gedo-man/weight-space-experiments",
+    "site": "https://gedo-man.github.io/weight-space-experiments/"
+  },
+  "skills": [
+    "Python",
+    "Interpretability",
+    "Language models",
+    "Replication"
+  ],
+  "date": "2026",
+  "sections": [
+    {
+      "title": "How it works",
+      "body": "The weights are written out as text. The model gets one reply per case and may not run the network."
+    },
+    {
+      "title": "Measured",
+      "body": "It named Breakout, Pac-Man and Pong, called Freeway a Frogger game, and found the circle and the square."
+    },
+    {
+      "title": "Not solved yet",
+      "body": "Only 6 of 18 started cases finished, with one try each. The harder experiments have no answers yet."
+    }
+  ],
+  "cover": {
+    "src": "images/preview.png",
+    "alt": "The circle and square outlines the model drew after reading only the weights"
+  }
+}

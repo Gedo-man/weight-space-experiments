@@ -1,5 +1,7 @@
 # Weight-space experiments
 
+**Live website:** https://gedo-man.github.io/weight-space-experiments/
+
 Experiments on reading and writing neural network weights with language models. Each experiment has its own folder.
 
 | Folder | Contents |

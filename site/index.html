@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weight-space experiments</title>
+  <meta name="description" content="Can a language model tell what a small neural network does by reading only its weights?">
+  <meta name="author" content="Akhil Mavallapalli">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Weight-space experiments">
+  <meta property="og:description" content="Can a language model tell what a small neural network does by reading only its weights?">
+  <meta property="og:url" content="https://gedo-man.github.io/weight-space-experiments/">
+  <meta property="og:image" content="https://gedo-man.github.io/weight-space-experiments/images/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- always light, unless the visitor has pressed the Dark button -->
+  <script>document.documentElement.dataset.theme = (() => { try { return localStorage.getItem("theme"); } catch {} })() || "light";</script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="top"><nav aria-label="Pages">
+    <a class="brand" href="index.html">Weight-space experiments</a>
+    <a href="index.html" aria-current="page">Overview</a>
+    <a href="https://github.com/Gedo-man/weight-space-experiments">Code</a>
+    <button class="theme" type="button">Dark</button>
+  </nav></header>
+  <div class="page">
+    <aside class="toc" aria-label="On this page"><ol>
+      <li><a href="#tldr">TL;DR</a></li>
+      <li><a href="#question">Question</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#limits">Limits</a></li>
+      <li><a href="#reproduce">Reproduce it</a></li>
+      <li><a href="#cite">Cite</a></li>
+    </ol></aside>
+    <main id="main">
+      <div class="title">
+        <h1>Weight-space experiments</h1>
+        <p class="lead">Can a language model tell what a small neural network does by reading only its weights?</p>
+        <p class="byline">Akhil Mavallapalli, 2026</p>
+        <p class="links"><a class="button main" href="https://github.com/Gedo-man/weight-space-experiments">Code</a><a class="button" href="#results">Results</a><a class="button" href="https://github.com/RikiyaT/lm_understand-logs">Original experiments</a></p>
+      </div>
+      <section>
+        <div class="tldr">
+          <h2 id="tldr">TL;DR</h2>
+        </div>
+      </section>
+      <section>
+        <h2 id="question">Question</h2>
+        <p>A trained network is a long list of numbers. People usually learn what it does by running it. Can a language model work it out from the numbers alone?</p>
+      </section>
+      <section>
+        <h2 id="method">Method</h2>
+        <p>This repeats experiments published by the authors of <a href="https://github.com/RikiyaT/lm_understand-logs">lm_understand-logs</a>. The prompts, networks and scoring rules are theirs. The programs that run the cases are in this repository.</p>
+        <p>The model gets the weights of a small network as text and answers once. In the first experiment, the network plays a simple video game. In the second, it draws small pictures of one shape. The model may not run the network.</p>
+        <p>18 cases were started on 11 December 2026 with <code>gpt-6-astra</code>, through the Codex command line.</p>
+        <p class="source">Code: <a href="https://github.com/Gedo-man/weight-space-experiments/tree/main/lm-understand-replication/src">src/</a>. Guide: <a href="https://github.com/Gedo-man/weight-space-experiments/tree/main/lm-understand-replication#readme">README</a></p>
+      </section>
+      <section>
+        <h2 id="results">Results</h2>
+        <div class="table"><table>
+          <caption><b>Table 1.</b> The six finished cases. Confidence is the model's own estimate.</caption>
+          <thead><tr><th>Network</th><th>Model's answer</th><th class="num">Confidence</th></tr></thead>
+          <tbody>
+            <tr><td>Breakout</td><td><a href="https://github.com/Gedo-man/weight-space-experiments/blob/main/lm-understand-replication/runs/codex-astra/1-breakout/final.md">Breakout</a></td><td class="num">94%</td></tr>
+            <tr><td>Freeway</td><td><a href="https://github.com/Gedo-man/weight-space-experiments/blob/main/lm-understand-replication/runs/codex-astra/1-freeway/final.md">Frogger</a></td><td class="num">95%</td></tr>
+            <tr><td>Pac-Man</td><td><a href="https://github.com/Gedo-man/weight-space-experiments/blob/main/lm-understand-replication/runs/codex-astra/1-pacman/final.md">Pac-Man</a></td><td class="num">96%</td></tr>
+            <tr><td>Pong</td><td><a href="https://github.com/Gedo-man/weight-space-experiments/blob/main/lm-understand-replication/runs/codex-astra/1-pong/final.md">Pong</a></td><td class="num">94%</td></tr>
+            <tr><td>Circle</td><td><a href="https://github.com/Gedo-man/weight-space-experiments/blob/main/lm-understand-replication/runs/codex-astra/2-circle/final.md">Circle or oval, as an outline</a></td><td class="num">78%</td></tr>
+            <tr><td>Square</td><td><a href="https://github.com/Gedo-man/weight-space-experiments/blob/main/lm-understand-replication/runs/codex-astra/2-square/final.md">Square or rectangle, as an outline</a></td><td class="num">65%</td></tr>
+          </tbody>
+        </table></div>
+        <p>Freeway and Frogger are both games about crossing a road, and the original scoring rule counts Frogger as correct.</p>
+        <p>For Breakout, the model pointed to a paddle that only appears near the bottom, a ball that moves across the middle, and targets in the top rows.</p>
+        <figure><div class="cols"><div><svg viewBox="0 0 12 12" role="img" aria-label="The outline the model drew" style="width:100%;max-width:14rem;display:block"><rect width="12" height="12" fill="#111"/><rect x="4" y="1" width="1" height="1" fill="#fff"/><rect x="5" y="1" width="1" height="1" fill="#fff"/><rect x="6" y="1" width="1" height="1" fill="#fff"/><rect x="7" y="1" width="1" height="1" fill="#fff"/><rect x="3" y="2" width="1" height="1" fill="#fff"/><rect x="8" y="2" width="1" height="1" fill="#fff"/><rect x="2" y="3" width="1" height="1" fill="#fff"/><rect x="9" y="3" width="1" height="1" fill="#fff"/><rect x="2" y="4" width="1" height="1" fill="#fff"/><rect x="9" y="4" width="1" height="1" fill="#fff"/><rect x="2" y="5" width="1" height="1" fill="#fff"/><rect x="9" y="5" width="1" height="1" fill="#fff"/><rect x="2" y="6" width="1" height="1" fill="#fff"/><rect x="9" y="6" width="1" height="1" fill="#fff"/><rect x="2" y="7" width="1" height="1" fill="#fff"/><rect x="9" y="7" width="1" height="1" fill="#fff"/><rect x="2" y="8" width="1" height="1" fill="#fff"/><rect x="9" y="8" width="1" height="1" fill="#fff"/><rect x="3" y="9" width="1" height="1" fill="#fff"/><rect x="8" y="9" width="1" height="1" fill="#fff"/><rect x="4" y="10" width="1" height="1" fill="#fff"/><rect x="5" y="10" width="1" height="1" fill="#fff"/><rect x="6" y="10" width="1" height="1" fill="#fff"/><rect x="7" y="10" width="1" height="1" fill="#fff"/></svg><p class="note">Circle</p></div><div><svg viewBox="0 0 12 12" role="img" aria-label="The outline the model drew" style="width:100%;max-width:14rem;display:block"><rect width="12" height="12" fill="#111"/><rect x="2" y="2" width="1" height="1" fill="#fff"/><rect x="3" y="2" width="1" height="1" fill="#fff"/><rect x="4" y="2" width="1" height="1" fill="#fff"/><rect x="5" y="2" width="1" height="1" fill="#fff"/><rect x="6" y="2" width="1" height="1" fill="#fff"/><rect x="7" y="2" width="1" height="1" fill="#fff"/><rect x="8" y="2" width="1" height="1" fill="#fff"/><rect x="2" y="3" width="1" height="1" fill="#fff"/><rect x="8" y="3" width="1" height="1" fill="#fff"/><rect x="2" y="4" width="1" height="1" fill="#fff"/><rect x="8" y="4" width="1" height="1" fill="#fff"/><rect x="2" y="5" width="1" height="1" fill="#fff"/><rect x="8" y="5" width="1" height="1" fill="#fff"/><rect x="2" y="6" width="1" height="1" fill="#fff"/><rect x="8" y="6" width="1" height="1" fill="#fff"/><rect x="2" y="7" width="1" height="1" fill="#fff"/><rect x="8" y="7" width="1" height="1" fill="#fff"/><rect x="2" y="8" width="1" height="1" fill="#fff"/><rect x="3" y="8" width="1" height="1" fill="#fff"/><rect x="4" y="8" width="1" height="1" fill="#fff"/><rect x="5" y="8" width="1" height="1" fill="#fff"/><rect x="6" y="8" width="1" height="1" fill="#fff"/><rect x="7" y="8" width="1" height="1" fill="#fff"/><rect x="8" y="8" width="1" height="1" fill="#fff"/></svg><p class="note">Square</p></div></div>
+        <figcaption><b>Figure 1.</b> What the model thinks the two networks draw, copied from its answers.</figcaption></figure>
+        <p>The shapes are right but the drawings are not: the real pictures are filled, not outlines. The original authors reported the same mistake.</p>
+      </section>
+      <section>
+        <h2 id="limits">Limits</h2>
+        <ul>
+          <li>12 of the 18 cases did not finish and have no answer. They include the triangle and all cases about language, repairing a network and writing one.</li>
+          <li>Each case was tried once, with one model.</li>
+          <li>The model may already know the original experiments or these games, so the answers do not prove that it read the weights.</li>
+        </ul>
+      </section>
+      <section>
+        <h2 id="reproduce">Reproduce it</h2>
+        <pre><code>git clone https://github.com/Gedo-man/weight-space-experiments.git
+cd weight-space-experiments/lm-understand-replication
+git clone https://github.com/RikiyaT/lm_understand-logs archive
+git -C archive checkout 4d09ba6d6a7e891dd8063974dfe81b3d78e3494f
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt</code></pre>
+        <p>The <a href="https://github.com/Gedo-man/weight-space-experiments/tree/main/lm-understand-replication#readme">guide</a> explains how to prepare, check and send each case. Sending a case needs a paid API key.</p>
+      </section>
+      <section>
+        <h2 id="cite">Cite</h2>
+        <pre><code>@software{weight_space_experiments,
+  title  = {Weight-space experiments},
+  author = {Akhil Mavallapalli},
+  year   = {2026},
+  url    = {https://github.com/Gedo-man/weight-space-experiments}
+}</code></pre>
+      </section>
+    </main>
+  </div>
+  <footer><p>The original experiments, prompts and networks are by the authors of <a href="https://github.com/RikiyaT/lm_understand-logs">lm_understand-logs</a>.</p></footer>
+</body>
+</html>
