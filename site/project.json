@@ -1,32 +1,32 @@
 {
   "slug": "weight-space-experiments",
   "name": "Weight reading",
-  "title": "Can a language model read a network?",
-  "summary": "A language model gets only the weights of a small neural network and has to say what the network does. This repeats part of a published set of experiments.",
-  "result": "It identified all 4 games and 2 shapes it answered. 12 other cases did not finish.",
+  "title": "Can a language model read a network's weights?",
+  "summary": "A trained network is a long list of numbers, and people usually learn what it does by running it. Here a language model gets only the numbers and has to say what the network does. This repeats part of the published lm_understand-logs experiments. The prompts, networks and scoring rules are their authors'.",
+  "result": "Right on all 6 networks it answered (4 games, 2 shapes). 12 of 18 cases did not finish.",
   "links": {
     "code": "https://github.com/Gedo-man/weight-space-experiments",
     "site": "https://gedo-man.github.io/weight-space-experiments/"
   },
   "skills": [
-    "Python",
     "Interpretability",
     "Language models",
-    "Replication"
+    "Replication",
+    "Python"
   ],
   "date": "2026",
   "sections": [
     {
       "title": "How it works",
-      "body": "The weights are written out as text. The model gets one reply per case and may not run the network."
+      "body": "The weights of a small network are written out as text. In the finished cases, the model gave one answer and could not run the network. Some networks play a simple video game, and others draw one shape."
     },
     {
       "title": "Measured",
-      "body": "It named Breakout, Pac-Man and Pong, called Freeway a Frogger game, and found the circle and the square."
+      "body": "It named Breakout, Pac-Man and Pong. It called Freeway a Frogger game, which the original scoring rule accepts. It also found the circle and the square, but drew them as outlines when the real pictures are filled."
     },
     {
       "title": "Not solved yet",
-      "body": "Only 6 of 18 started cases finished, with one try each. The harder experiments have no answers yet."
+      "body": "12 of the 18 cases have no answer, including the triangle and every case about language, repairing a network or writing one. Each case was tried once, with one model. The model may already know these games or the published experiments, so this does not prove it read the weights."
     }
   ],
   "cover": {
